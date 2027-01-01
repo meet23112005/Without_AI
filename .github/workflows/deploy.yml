@@ -27,13 +27,3 @@ jobs:
       with:
         name: app
     - run: echo "Staging deploy command goes here"
-
-  production:
-    needs: staging
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-    - uses: actions/download-artifact@v4
-      with:
-        name: app
-    - run: echo "Production deploy command goes here"
