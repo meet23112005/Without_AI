@@ -485,6 +485,7 @@ $RECYCLE.BIN/
 # Local settings and secrets
 appsettings.Development.json
 appsettings.Local.json
+appsettings.json
 
 # Local databases
 *.db
