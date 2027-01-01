@@ -26,30 +26,37 @@ namespace MyFirstWithoutInternetMVCApp.Controllers
         [HttpPost,ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterVM payload)
         {
-            if (!ModelState.IsValid)
+            try
             {
-                return View(payload);
+                if (!ModelState.IsValid)
+                {
+                    return View(payload);
+                }
+
+                if (await context.Users.AnyAsync(u => u.Email == payload.Email))
+                {
+                    ModelState.AddModelError("Email", "Email already exists");
+                    return View(payload);
+                }
+
+                var user = new User
+                {
+                    Name = payload.Name,
+                    Email = payload.Email,
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(payload.Password),
+                    CreatedAt = DateTime.UtcNow
+                };
+
+                context.Users.Add(user);
+                await context.SaveChangesAsync();
+
+                AddJwtCookie(user);
+
+                return RedirectToAction("Index", "Home");
+            } catch (Exception ex) { 
+                throw new Exception("An error occurred while registering the user: " + ex.Message);
             }
             
-            if(await context.Users.AnyAsync(u => u.Email == payload.Email)){
-                ModelState.AddModelError("Email", "Email already exists");
-                return View(payload);
-            }
-
-            var user = new User
-            {
-                Name = payload.Name,
-                Email = payload.Email,
-                PasswordHash = BCrypt.Net.BCrypt.HashPassword(payload.Password),
-                CreatedAt = DateTime.UtcNow
-            };
-
-            context.Users.Add(user);
-            await context.SaveChangesAsync();
-
-            AddJwtCookie(user);
-
-            return RedirectToAction("Index","Home");
         }
 
         public IActionResult Login()
