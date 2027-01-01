@@ -1,0 +1,41 @@
+﻿@model MyFirstWithoutInternetMVCApp.Models.Entity.Product;
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "AddProduct Page";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h3 class="text-center mb-4">Add Product</h3>
+            <form asp-controller="Product" asp-action="AddProduct" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Price" class="form-label"></label>
+                    <input asp-for="Price" type="number" step="0.01" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Image" class="form-label"></label>
+                    <input asp-for="Image" name="selectedFile" type="file" step="0.01" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CategoryId" class="form-label"></label>
+                    <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories">
+                        
+                    <option disabled selected>--Select Category--</option>
+                    </select>
+                </div>
+                <button class="btn btn-success w-100" type="submit">Add Product</button>
+                <button class="btn btn-link w-100 mt-2" type="reset">Reset</button>
+                <a asp-action="DisplayProducts" class="btn btn-secondary w-100"> Back To Product Page</a>
+            </form>
+        </div>
+    </div>
+</div>

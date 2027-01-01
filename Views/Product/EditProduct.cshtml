@@ -1,0 +1,35 @@
+﻿
+@model MyFirstWithoutInternetMVCApp.Models.Entity.Product
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<form enctype="multipart/form-data" asp-action="UpdateProduct" method="post" asp-controller="Product">
+    <div asp-validation-summary="All" class="text text-danger"></div>
+    <input type="hidden" asp-for="Id" name="Id" />
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input class="form-control" asp-for="Name" name="Name"/>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input class="form-control" asp-for="Price" name="Price" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Image" class="form-label"></label>
+        <input class="form-control" type="file" asp-for="Image" name="selectedFile" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-items="@ViewBag.Category" asp-for="CategoryId">
+            <option disabled>--Select Category--</option>
+        </select>
+    </div>
+    <div>
+        <button type="submit" class="btn btn-outline-info"> Submit </button>
+        <button type="reset" class="btn btn-outline-primary">Reset</button>
+    </div>
+</form>
+<div class="justify-content-center mt-3">
+    <a asp-action="DisplayProducts" class="btn btn-secondary"> Back To Product Page</a>
+</div>
