@@ -1,0 +1,39 @@
+name: Deploy
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+    - run: dotnet publish YourProject.csproj -c Release -o publish
+    - uses: actions/upload-artifact@v4
+      with:
+        name: app
+        path: publish
+
+  staging:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: stage
+    steps:
+    - uses: actions/download-artifact@v4
+      with:
+        name: app
+    - run: echo "Staging deploy command goes here"
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+    - uses: actions/download-artifact@v4
+      with:
+        name: app
+    - run: echo "Production deploy command goes here"
