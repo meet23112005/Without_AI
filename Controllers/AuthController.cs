@@ -66,20 +66,26 @@ namespace MyFirstWithoutInternetMVCApp.Controllers
         [HttpPost,ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginVM payload)
         {
-            if (!ModelState.IsValid)
+            try
             {
-                return View(payload);
-            }
-            var user = await context.Users.FirstOrDefaultAsync(u => u.Email == payload.Email);
-            if (user == null || !BCrypt.Net.BCrypt.Verify(payload.Password, user.PasswordHash))
+                if (!ModelState.IsValid)
+                {
+                    return View(payload);
+                }
+                var user = await context.Users.FirstOrDefaultAsync(u => u.Email == payload.Email);
+                if (user == null || !BCrypt.Net.BCrypt.Verify(payload.Password, user.PasswordHash))
+                {
+                    ModelState.AddModelError(string.Empty, "Invalid email or password");
+                    return View(payload);
+                }
+
+                AddJwtCookie(user);
+
+                return RedirectToAction("Index", "Home");
+            }catch(Exception ex)
             {
-                ModelState.AddModelError(string.Empty, "Invalid email or password");
-                return View(payload);
+                throw new Exception("An error occurred while logging in the user: " + ex.Message);
             }
-
-            AddJwtCookie(user);
-
-            return RedirectToAction("Index", "Home");
         }
 
         public IActionResult Logout()
