@@ -29,12 +29,18 @@ namespace MyFirstWithoutInternetMVCApp.Controllers
 
         public IActionResult DisplayProduct(Guid Id)
         {
-            var product = context.Products.Include(p => p.Category).FirstOrDefault(p => p.Id == Id && p.isAvilable == true);
-            if (product == null)
+            try
             {
-                return NotFound();
+                var product = context.Products.Include(p => p.Category).FirstOrDefault(p => p.Id == Id && p.isAvilable == true);
+                if (product == null)
+                {
+                    return NotFound();
+                }
+                return View(product);
+            }catch(Exception ex)
+            {
+                throw new Exception("An error occurred while retrieving the product: " + ex.Message);
             }
-            return View(product);
         }
 
         public IActionResult AddProduct()
